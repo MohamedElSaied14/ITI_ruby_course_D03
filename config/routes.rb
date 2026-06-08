@@ -1,7 +1,12 @@
 Rails.application.routes.draw do
   resource :session
-  resources :passwords, param: :token
-  root "products#index"
+  resource :registration, only: [:new, :create]
 
-  resources :products
+  resources :articles do
+    member do
+      patch :report
+    end
+  end
+
+  root "articles#index"
 end
